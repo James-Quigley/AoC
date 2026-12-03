@@ -100,7 +100,6 @@ const a = (input: string): string => {
           dict = R.mergeLeft(
             dict,
             R.fromPairs(
-              // @ts-expect-error
               newKeys.map((v) => {
                 const translated = [
                   [

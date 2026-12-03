@@ -13,9 +13,7 @@ const a = (input: string): string => {
                 R.sum
             )
         ),
-        R.sort(
-            R.descend(R.identity)
-        )
+        R.sort((x: number, y: number) => y - x)
     )(input)[0].toString()
 }
 
@@ -31,12 +29,8 @@ const b = (input: string): string => {
                 R.sum
             )
         ),
-        // @ts-ignore pls
-        R.sort(
-            // @ts-ignore pls
-            R.descend(R.identity)
-        ),
-        R.take(3),
+        R.sort((x: number, y: number) => y - x),
+        (sums: number[]) => R.take(3, sums),
         R.sum
     )(input).toString()
 }

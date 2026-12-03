@@ -36,7 +36,6 @@ const a = (input: string): string => {
   );
   const cost = R.pipe(
     R.tail,
-    // @ts-expect-error
     R.map(R.split(",")),
     R.map(([x, y]) => grid[x][y]),
     R.sum
@@ -96,7 +95,6 @@ const b = (input: string): string => {
   );
   const cost = R.pipe(
     R.tail,
-    // @ts-expect-error
     R.map(R.split(",")),
     R.map(([x, y]) => bigGrid[x][y]),
     R.sum

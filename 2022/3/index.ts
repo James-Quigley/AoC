@@ -36,16 +36,9 @@ const b = (input: string): string => {
             Array.from
         ) as (a: string[]) => string[][],
         groupByN(3),
-        // @ts-ignore
         R.map(
-            R.pipe(
-                // @ts-ignore
-                R.aperture(2),
-                R.map(
-                    R.apply(R.intersection)
-                ),
-                R.apply(R.intersection)
-            )
+            ([first, second, third]: string[][]) =>
+                R.intersection(R.intersection(first, second), third)
         ),
         R.flatten,
         R.map(

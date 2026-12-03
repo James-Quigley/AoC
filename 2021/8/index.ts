@@ -20,7 +20,6 @@ const numToLetters: {
 const lettersToNum: {
   [key: string]: string;
 } = R.map(R.nth(0), R.invert(numToLetters));
-// @ts-expect-error idk
 const numbersByLength = R.invert(R.map(R.length, numToLetters));
 
 const startMap: {

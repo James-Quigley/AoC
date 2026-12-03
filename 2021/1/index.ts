@@ -2,11 +2,8 @@ import * as R from 'ramda'
 
 import { parseIntegerInput } from '../../utils'
 
-const mapIncreasingTuples = R.pipe(
-    R.map(
-        R.apply(R.lt(R.__))
-    ),
-    R.map(Number)
+const mapIncreasingTuples = R.map(
+    ([prev, next]: number[]) => Number(prev < next)
 )
 
 const countIncreases: (arr: number[]) => number = R.pipe(
