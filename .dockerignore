@@ -1,0 +1,3 @@
+# The image copies nothing from the repo; keep the build context empty
+# (and puzzle inputs out of it).
+*
