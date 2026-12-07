@@ -4,6 +4,7 @@
 #   make shell                 # interactive shell with the repo mounted at /workspace
 #   make run YEAR=2026 DAY=2   # go run ./2026/2 inside the container
 #   make test                  # go test ./... inside the container
+#   make day [YEAR=2026 DAY=6] # scaffold a day (defaults to today) and fetch its input
 
 IMAGE      ?= aoc-go-dev
 GO_VERSION ?= 1
@@ -15,7 +16,7 @@ RUN_FLAGS  := --rm \
 	-v "$(CURDIR)":$(WORKDIR) \
 	-v $(CACHE_VOL):/root/.cache
 
-.PHONY: help start build volume shell run test clean
+.PHONY: help start build volume shell run day test clean
 
 help:
 	@echo "Targets:"
@@ -23,6 +24,7 @@ help:
 	@echo "  build   Build the $(IMAGE) image"
 	@echo "  shell   Open an interactive shell in the dev container"
 	@echo "  run     go run ./\$$YEAR/\$$DAY (e.g. make run YEAR=2026 DAY=2)"
+	@echo "  day     Scaffold \$$YEAR/\$$DAY (default: today), fetch input.txt and test.txt"
 	@echo "  test    go test ./... in the dev container"
 	@echo "  clean   Remove the image and Go cache volume"
 
@@ -41,6 +43,10 @@ shell: build volume
 run: build volume
 	@test -n "$(YEAR)" -a -n "$(DAY)" || (echo "usage: make run YEAR=<year> DAY=<day>" && exit 1)
 	$(CONTAINER) run -it $(RUN_FLAGS) -w $(WORKDIR)/$(YEAR)/$(DAY) $(IMAGE) go run .
+
+day: build volume
+	$(CONTAINER) run $(RUN_FLAGS) -w $(WORKDIR) $(IMAGE) \
+		go run ./tools/newday $(if $(YEAR),-year $(YEAR)) $(if $(DAY),-day $(DAY)) $(ARGS)
 
 test: build volume
 	$(CONTAINER) run $(RUN_FLAGS) -w $(WORKDIR) $(IMAGE) go test ./...

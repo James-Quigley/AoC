@@ -19,3 +19,5 @@ node_modules
 
 
 *.txt
+# Advent of Code session cookie used by tools/newday
+.aoc-session
